@@ -9,3 +9,4 @@ node_modules/
 /vista-*.png
 /dist/
 .next/
+/proteccion-main.json

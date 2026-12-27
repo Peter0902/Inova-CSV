@@ -51,11 +51,47 @@
         </ol>
       </div>
     </section>
-    <section id="contacto" class="wrap section contact">
-      <div><h2>Hablemos de tu proyecto</h2><p>Envíanos el tipo de sistema, la fase del proyecto y la fecha objetivo.</p></div>
-      <a class="button" href="mailto:pgarcia@inovacsv.com?subject=Consulta%20CSV">Escribir a Inova CSV</a>
-      <a class="address" href="mailto:pgarcia@inovacsv.com">pgarcia@inovacsv.com</a>
+    <section id="contacto" class="section" aria-labelledby="titulo-contacto">
+      <div class="wrap contact">
+        <div>
+          <h2 id="titulo-contacto">Hablemos de tu proyecto</h2>
+          <p>Cuéntanos qué sistema utilizas, en qué fase estás y cuándo necesitas tenerlo listo.</p>
+          <a class="address" href="mailto:pgarcia@inovacsv.com">pgarcia@inovacsv.com</a>
+        </div>
+        <form id="consulta" hidden method="post">
+          <div class="fields">
+            <label>Nombre<input name="nombre" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
+            <label>Empresa <small>Opcional</small><input name="empresa" autocomplete="organization" maxlength="100"></label>
+            <label>Correo electrónico<input name="correo" type="email" autocomplete="email" required maxlength="160"></label>
+            <label>Teléfono <small id="opcional">Opcional</small><input name="telefono" type="tel" autocomplete="tel" maxlength="25"></label>
+          </div>
+          <fieldset>
+            <legend>¿Cómo prefieres que te contactemos?</legend>
+            <label><input type="radio" name="canal" value="Correo" checked><span>Correo</span></label>
+            <label><input type="radio" name="canal" value="Llamada"><span>Llamada</span></label>
+            <label><input type="radio" name="canal" value="WhatsApp"><span>WhatsApp</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>¿En qué servicio necesitas ayuda?</legend>
+            <label><input type="radio" name="servicio" value="Validación y cualificación" required><span>Validación y cualificación</span></label>
+            <label><input type="radio" name="servicio" value="Integridad de datos"><span>Integridad de datos</span></label>
+            <label><input type="radio" name="servicio" value="Automatización"><span>Automatización</span></label>
+            <label><input type="radio" name="servicio" value="Por definir"><span>No lo sé todavía</span></label>
+          </fieldset>
+          <label>¿En qué podemos ayudarte?
+            <textarea name="mensaje" rows="5" maxlength="650" required aria-describedby="ayuda"></textarea>
+          </label>
+          <small id="ayuda">Máximo 650 caracteres. Evita incluir datos de pacientes o información confidencial.</small>
+          <p>Se abrirá tu aplicación de correo. Revisa el mensaje y pulsa Enviar allí para que recibamos tu consulta.</p>
+          <button class="button" type="submit">Preparar correo →</button>
+          <div id="alternativa" hidden>
+            <p role="status">Si no se abrió tu correo, copia este texto y envíalo a pgarcia@inovacsv.com.</p>
+            <textarea aria-label="Consulta preparada para copiar" rows="6" readonly></textarea>
+          </div>
+        </form>
+      </div>
     </section>
+    <script defer src="contacto.js"></script>
   </main>
   <footer class="wrap site-footer">Inova CSV</footer>
 </body>

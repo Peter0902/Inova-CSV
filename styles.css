@@ -61,3 +61,29 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (forced-colors: active) {
   .button { border: 1px solid; }
 }
+
+#contacto { background: #eaf1f6; border-top: 1px solid var(--line); }
+.contact { grid-template-columns: 1fr 1.85fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.contact h2 { font-size: clamp(2rem, 3.4vw, 2.85rem); }
+.address { display: inline-block; margin-top: 1rem; color: var(--navy); }
+.contact form { width: 100%; min-width: 0; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.contact label, legend { font-weight: 650; color: var(--navy); }
+.contact small { font-weight: 400; color: var(--muted); }
+.fields small { float: right; line-height: 2; }
+.fields input, textarea { display: block; width: 100%; margin-top: .5rem; border: 1px solid #8499ad;
+  padding: .8rem 1rem; font: inherit; font-weight: 400; color: var(--ink); border-radius: .6rem; resize: vertical; }
+fieldset { min-width: 0; border: none; padding: 0; margin: 1.7rem 0; display: flex; flex-wrap: wrap; gap: .55rem; }
+legend { padding: 0; margin-bottom: .65rem; }
+fieldset label { position: relative; }
+fieldset input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+fieldset span { display: block; border-radius: 2rem; background: white; border: 1px solid #8499ad;
+  padding: .65rem 1.05rem; cursor: pointer; font-size: .95rem; font-weight: 500; }
+fieldset input:checked + span { background: var(--navy); border-color: var(--navy); color: white; }
+fieldset span:hover { border-color: var(--navy); }
+fieldset input:focus-visible + span, .contact :is(input,textarea,button):focus-visible {
+  outline: 3px solid #2369af; outline-offset: 3px; }
+.contact button { cursor: pointer; border: 0; margin-top: 1rem; font: inherit; font-weight: 700; }
+@media (max-width: 900px) { .contact { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 610px) { .fields { grid-template-columns: minmax(0,1fr); } }
+@media (forced-colors: active) { fieldset input:checked + span { outline: 3px solid Highlight; } }

@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 
 mkdirSync('dist', {recursive:true});
 let html = readFileSync('index.html', 'utf8');
-for (const file of ['styles.css', 'logo.png']) {
+for (const file of ['styles.css', 'logo.png', 'contacto.js']) {
   const hash = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12);
   const target = hash + '-' + file;
   copyFileSync(file, 'dist/' + target);
